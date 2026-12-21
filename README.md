@@ -1,15 +1,30 @@
 # Fourier epicycles drawing approximation
 
-Spinning circles + calculus = desmos drawing tool
+desmos drawing tool
 
 ## Features
 
-- **Freehand drawing.**
-- **Image backgrounds.** Drag an image onto the window to trace over
+- **Freehand drawing**
+- **Image backgrounds.** Drag an image from files onto the window to trace over
 - **Desmos export.** Press `D` to print the drawing as a parametric equation you can paste into desmos
-- **RGB**
-  
-<img width="795" height="598" alt="DFT-BananaDemo" src="https://github.com/user-attachments/assets/8f955726-acff-407e-b63f-23353c7f0887" />
+- **RGB circles**
+---
+
+<img width="800" height="600" alt="DFT-DrawingDemo" src="https://github.com/user-attachments/assets/df856519-7939-4459-b91d-9ec4434e7b59" />
+
+<sub> click and hold to draw after dropping your optional image </sub>
+
+<img width="800" height="600" alt="DFT-BananaDemo" src="https://github.com/user-attachments/assets/8f955726-acff-407e-b63f-23353c7f0887" />
+
+<sub> epicycles approximate traced curve </sub>
+
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/b28e6122-176f-45ec-b593-5a51033e4247" />
+
+<sub> after copying the equation to the clipboard by pressing 'D' in the program, paste into desmos (color not included) </sub>
+
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/f9ac3913-80d2-4580-a734-b12c9c29c53a" />
+
+<sub> layering multiple equations lets you create more sophisticated drawings </sub>
 
 ## Boring Math
 
@@ -25,6 +40,7 @@ A chain of circles from tip to tail is their sum:
 $$
 \text{tip}(t) = \sum_m c_m e^{imt}
 $$
+
 
 Now we want to choose the $c_m$ part so that the tip passes through every point $z_n = \sum_m c_m e^{imt_n}$.
 
@@ -46,3 +62,15 @@ c_k = \frac{1}{N}\sum_{n=0}^{N-1} z_n\, e^{-ikt_n}
 $$
 
 Essentially, multiplying by $e^{-ikt}$ stops circle $k$ from spinning, and every other circle averages out to zero.
+
+## Important observation
+
+The epicycles start performing terribly the more disconnected your lines are:
+
+<img width="800" height="600" alt="DFT-LineDemo" src="https://github.com/user-attachments/assets/6e5a5237-5156-4b69-878e-d9408a7184dd" />
+
+Near a sharp jump/discontinuity, the approximated curve overshoots before wobbling closer to a more accurate line in the middle. In fact, the curve overshoots by about 9% of the jump distance near the discontinuity. (Gibbs phenomenon)
+
+## Note
+
+Copy to clipboard probably doesn't work on Mac/Linux
